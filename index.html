@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Localogs — Walks only a local would take you on</title>
+<title>Localogs — Self-Guided City Walks by Locals</title>
+<meta name="description" content="Discover self-guided city walks created by locals. Join the Localogs waitlist to hear when walks launch in your city." />
 <link rel="icon" type="image/png" href="assets/favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -149,11 +150,9 @@
   .pills { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 10px; }
   .pill { background: var(--lime); color: var(--brown); border-radius: 999px; padding: 11px 20px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 
-  /* phone mockup */
-  .phone { width: 100%; max-width: 330px; margin: 0 auto; aspect-ratio: 9 / 18.6; background: #000; border-radius: 46px; padding: 12px; position: relative; }
-  .phone-screen { width: 100%; height: 100%; background: var(--brown); border-radius: 34px; overflow: hidden; position: relative; }
-  .phone-notch { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); width: 104px; height: 24px; background: #160a04; border-radius: 999px; z-index: 5; }
-  .phone-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gps-copy p:first-child { margin-top: 0; }
+  .gps-copy .btn { margin-top: 30px; letter-spacing: normal; }
+  .phone { display: block; width: 100%; max-width: 330px; height: auto; aspect-ratio: 576 / 1200; margin: 0 auto; border-radius: 17% / 8.16%; overflow: hidden; }
 
   /* ---------- Founding ---------- */
   .founding { background: var(--brown); color: var(--white); }
@@ -214,8 +213,6 @@
 
   /* Mobile hero CTAs — hidden on desktop */
   .hero-ctas { display: none; }
-  /* Mobile research CTA (below phone) — hidden on desktop */
-  .research-cta-mobile { display: none; }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 900px) {
@@ -237,9 +234,7 @@
     /* Full width Join the Waitlist in intro section */
     .intro-cta { flex-direction: column; align-items: stretch; }
     .intro-cta .btn { width: 100%; }
-    /* Hide desktop research CTA, show mobile one centered below phone */
-    .research-cta-desktop { display: none; }
-    .research-cta-mobile { display: block; margin-top: 20px; width: 100%; text-align: center; }
+    .gps-copy .btn { width: 100%; }
     /* Full width form submit button */
     form .btn { width: 100%; align-self: stretch; }
     .cards { grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -352,17 +347,27 @@
         <span class="pill">Art</span>
         <span class="pill">and more</span>
       </div>
-      <a href="waitlist.html" class="btn btn--red btn--lg btn--wide research-cta-desktop" style="margin-top: 30px;">Join the Waitlist</a>
     </div>
 
     <div>
-      <div class="phone">
-        <div class="phone-notch"></div>
-        <div class="phone-screen">
-          <img class="phone-img" src="assets/app-screen.png" alt="Localogs app showing the Jordaan Canals walk in Amsterdam" />
-        </div>
-      </div>
-      <a href="waitlist.html" class="btn btn--red btn--lg research-cta-mobile">Join the Waitlist</a>
+      <video class="phone" width="576" height="1200" muted playsinline preload="none"
+        poster="assets/jordaan-preview.jpg" src="assets/jordaan-preview.mp4"
+        aria-label="Localogs app preview of a self-guided walk through Amsterdam’s Jordaan neighborhood"></video>
+    </div>
+  </div>
+</section>
+
+<section class="research pad-y" aria-label="GPS-guided walks">
+  <div class="wrap research-grid">
+    <div>
+      <video class="phone" width="576" height="1200" muted playsinline preload="none"
+        poster="assets/gps-map.jpg" src="assets/gps-map.mp4"
+        aria-label="Localogs map showing a walking route and its stops"></video>
+    </div>
+    <div class="gps-copy">
+      <p class="sub2">Follow the <span class="hl">GPS-guided map</span> at your own pace.</p>
+      <p class="sub2">At each stop, an intro shows <span class="hl">what makes it special</span> and what to look for.</p>
+      <a href="waitlist.html" class="btn btn--red btn--lg btn--wide">Join the Waitlist</a>
     </div>
   </div>
 </section>
@@ -466,6 +471,18 @@
 </footer>
 
 <script>
+  const previewObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const video = entry.target;
+      if (entry.intersectionRatio >= 0.25) {
+        video.play().catch(() => { video.controls = true; });
+      } else {
+        video.pause();
+      }
+    }
+  }, { threshold: [0, 0.25] });
+  document.querySelectorAll('video.phone').forEach(video => previewObserver.observe(video));
+
   // ---- Hero video cycle locked in step with city name ----
   (function () {
     var vids = [
