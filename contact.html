@@ -70,7 +70,9 @@
   @media (max-width: 640px) {
     .site-inner { height: 64px; }
     .logo img { height: 31px; }
-    .nav-actions { display: none; }
+    /* Phones: keep only Explore walks in the header */
+    .nav-actions .btn:not(.nav-explore) { display: none; }
+    .nav-explore { padding: 10px 16px; font-size: 14px; }
   }
 
   /* ---------- Main ---------- */
@@ -119,6 +121,7 @@
       <img src="assets/logo-localogs.png" alt="Localogs" />
     </a>
     <div class="nav-actions">
+      <a href="https://app.localogs.com" class="btn btn--outline nav-explore">Explore walks</a>
       <a href="index.html#waitlist" class="btn btn--outline">Become a Founding Local Creator</a>
       <a href="waitlist.html" class="btn btn--red">Join the Waitlist</a>
     </div>

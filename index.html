@@ -224,8 +224,9 @@
   @media (max-width: 640px) {
     .site-inner { height: 64px; }
     .logo img { height: 31px; }
-    /* Hide nav buttons — moved to hero */
-    .nav-actions { display: none; }
+    /* Phones: keep only Explore walks in the header; the other buttons move to the page */
+    .nav-actions .btn:not(.nav-explore) { display: none; }
+    .nav-explore { padding: 10px 16px; font-size: 14px; }
     .hero { min-height: 90vh; }
     /* Show hero CTAs below city text */
     .hero-ctas { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; padding: 0 var(--pad); width: 100%; }
@@ -271,6 +272,7 @@
       <img src="assets/logo-localogs.png" alt="Localogs" />
     </a>
     <div class="nav-actions">
+      <a href="https://app.localogs.com" class="btn btn--outline nav-explore">Explore walks</a>
       <a href="#waitlist" class="btn btn--outline">Become a Founding Local Creator</a>
       <a href="waitlist.html" class="btn btn--red">Join the Waitlist</a>
     </div>
