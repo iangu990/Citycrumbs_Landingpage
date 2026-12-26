@@ -6,9 +6,8 @@
 <title>Localogs — Self-Guided City Walks by Locals</title>
 <meta name="description" content="Discover self-guided city walks created by locals. Join the Localogs waitlist to hear when walks launch in your city." />
 <link rel="icon" type="image/png" href="assets/favicon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="preload" href="assets/fonts/SpaceGrotesk_700Bold.ttf" as="font" type="font/ttf" crossorigin />
+<link rel="stylesheet" href="assets/fonts.css" />
 <style>
   :root {
     --red: #EA4726;
@@ -281,7 +280,7 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="hero">
-  <video id="v0" class="is-active" muted autoplay loop playsinline preload="auto" src="assets/amsterdam.mov"></video>
+  <video id="v0" class="is-active" muted autoplay loop playsinline preload="auto" src="assets/amsterdam.mp4"></video>
   <video id="v1" muted loop playsinline preload="auto" src="assets/tokyo.mp4"></video>
   <video id="v2" muted loop playsinline preload="auto" src="assets/hongkong.mp4"></video>
   <div class="hero-overlay"></div>
@@ -309,7 +308,7 @@
 
     <div class="cards">
       <div class="card">
-        <img src="assets/corner.png" alt="A quiet Amsterdam street corner" />
+        <img src="assets/corner.jpg" alt="A quiet Amsterdam street corner" />
         <div class="shade"></div>
         <div class="cap">A small corner with a story</div>
       </div>
